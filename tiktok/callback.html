@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title>ArenaHub — TikTok OAuth callback</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 80px auto; padding: 0 20px; color: #222; }
+  code { background: #f2f2f2; padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+  .box { background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-top: 20px; }
+</style>
+</head>
+<body>
+  <h1>Autorização recebida</h1>
+  <p>Copie o valor abaixo e use na troca por access/refresh token.</p>
+  <div class="box">
+    <p><strong>code:</strong> <code id="code">—</code></p>
+    <p><strong>state:</strong> <code id="state">—</code></p>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('code').textContent = params.get('code') || '(nenhum code na URL)';
+    document.getElementById('state').textContent = params.get('state') || '(nenhum state na URL)';
+  </script>
+</body>
+</html>
